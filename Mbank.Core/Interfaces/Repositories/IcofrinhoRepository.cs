@@ -7,7 +7,7 @@ namespace Mbank.Core.Interfaces.Repositories
     public interface IcofrinhoRepository
     {
         Task<Guid> CriarCofrinho(CadastrarCofrinhoDTO cofre);
-        Task<Guid> AlterarCofre(Guid id, Cofrinho cofre);
+        Task<Guid> AlterarCofre(Cofrinho cofre);
 
         Task<Cofrinho?> BuscarCofreporID(Guid Id);
         Task<List<Cofrinho>?> BuscarCofresdoCliente(Guid id);

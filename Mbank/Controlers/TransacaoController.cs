@@ -15,7 +15,7 @@ namespace Mbank.Controlers
         {
             _transacaoApp = itransacaoApp;
         }
-        [HttpPost("RealizarTransacao")]
+        [HttpPost("RealizarSaqueOuDeposito")]
         public async Task<IActionResult> FazerTransacao(TransacaoDepositoDTO transacao) 
         {
             var t = await _transacaoApp.RealizarTransacao(transacao);

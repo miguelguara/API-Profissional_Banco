@@ -16,9 +16,11 @@ namespace Mbank.Infrastructure.Repositories
         {
             _appDbContext = appDbContext;
         }
-        public Task<Guid> AlterarCofre(Guid id, Cofrinho cofre)
+        public async Task<Guid> AlterarCofre(Cofrinho cofre)
         {
-            throw new NotImplementedException();
+           _appDbContext.Cofrinhos.Update(cofre);
+            _appDbContext.SaveChanges();
+            return cofre.Id;
         }
 
         public async Task<Cofrinho?> BuscarCofreporID(Guid Id)

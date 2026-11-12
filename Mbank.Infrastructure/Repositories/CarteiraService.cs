@@ -23,7 +23,7 @@ namespace Mbank.Infrastructure.Repositories
             return true;
         }
 
-        public async Task<Carteira?> BuscarCarteiraporID(Guid Id)
+        public async Task<Carteira?> BuscarCarteiraporID(Guid? Id)
         {
             return await _context.Carteiras.FirstOrDefaultAsync(c => c.Id == Id);
         }

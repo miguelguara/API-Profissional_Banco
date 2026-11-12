@@ -11,5 +11,6 @@ namespace Mbank.Core.Models.Transacoes
 
         public string? Descricao { get; set; }
         public Guid CarteiraId { get; set; }
+        public Guid CofrinhoId { get; set; }
     }
 }
