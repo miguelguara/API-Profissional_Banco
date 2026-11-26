@@ -16,11 +16,16 @@ namespace Mbank.Infrastructure.Repositories
         {
             _appDbContext = appDbContext;
         }
-        public async Task<Guid> AlterarCofre(Cofrinho cofre)
+        public async Task<Cofrinho> AlterarCofre(Guid idCofre,AlterarCofrinhoDTO cofrealt)
         {
+            var cofre = await _appDbContext.Cofrinhos.FirstOrDefaultAsync(c => c.Id == idCofre);
+
+            cofre.Nome = cofrealt.Nome;
+            cofre.Meta = cofrealt.Meta;
+
            _appDbContext.Cofrinhos.Update(cofre);
             _appDbContext.SaveChanges();
-            return cofre.Id;
+            return cofre;
         }
 
         public async Task<Cofrinho?> BuscarCofreporID(Guid Id)
