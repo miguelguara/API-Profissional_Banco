@@ -28,6 +28,12 @@ namespace Mbank.Infrastructure.Repositories
             return cofre;
         }
 
+        public async Task<bool> AtualizarCofre(Cofrinho cofre)
+        {
+            _appDbContext.Cofrinhos.Update(cofre);
+            return true;
+        }
+
         public async Task<Cofrinho?> BuscarCofreporID(Guid Id)
         {
             return await _appDbContext.Cofrinhos.FirstOrDefaultAsync(c => c.Id == Id);

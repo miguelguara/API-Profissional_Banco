@@ -15,11 +15,19 @@ namespace Mbank.Controlers
         {
             _transacaoApp = itransacaoApp;
         }
-        [HttpPost("RealizarSaqueOuDeposito")]
+        [HttpPost("RealizarTransacao")]
         public async Task<IActionResult> FazerTransacao(TransacaoDepositoDTO transacao) 
         {
             var t = await _transacaoApp.RealizarTransacao(transacao);
             if(t == null) return BadRequest();
+            return Ok(t);
+        }
+
+        [HttpPost("RealizarTranferencia")]
+        public async Task<IActionResult> FazerTransferencia(TransacaoTransferenciaDTO transacao)
+        {
+            var t = await _transacaoApp.RealizarTransferencia(transacao);
+            if (t == null) return BadRequest();
             return Ok(t);
         }
     }

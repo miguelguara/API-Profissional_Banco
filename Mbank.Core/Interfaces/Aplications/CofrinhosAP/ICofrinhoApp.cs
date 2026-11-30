@@ -6,6 +6,6 @@ namespace Mbank.Core.Interfaces.Aplications.CofrinhosAP
 {
     public interface ICofrinhoApp
     {
-        public Task<Guid> ExcluirCofrinho();
+        public Task<bool> ExcluirCofrinho(Guid id);
     }
 }

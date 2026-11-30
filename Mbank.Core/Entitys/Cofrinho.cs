@@ -14,6 +14,9 @@ namespace Mbank.Core.Entitys
             Meta = meta;
             CarteiraId = carteiraId;
         }
+
+        public Cofrinho()
+        {}
         public Guid Id { get; set; }
 
         public string Nome { get; set; } = null!;

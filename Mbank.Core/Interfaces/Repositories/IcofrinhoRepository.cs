@@ -9,6 +9,8 @@ namespace Mbank.Core.Interfaces.Repositories
         Task<Guid> CriarCofrinho(CadastrarCofrinhoDTO cofre);
         Task<Cofrinho> AlterarCofre(Guid idCofre,AlterarCofrinhoDTO cofre);
 
+        Task<bool> AtualizarCofre(Cofrinho cofre);
+
         Task<Cofrinho?> BuscarCofreporID(Guid Id);
         Task<List<Cofrinho>?> BuscarCofresdoCliente(Guid id);
 
