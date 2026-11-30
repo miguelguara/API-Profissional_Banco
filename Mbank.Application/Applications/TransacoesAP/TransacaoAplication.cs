@@ -31,7 +31,7 @@ namespace Mbank.Application.Applications.TransacoesAP
             }
             else 
             {
-                t = new Transacao(trasacao.Tipo, trasacao.Valor, trasacao.Descricao, trasacao.CarteiraId, Guid.Empty);
+                t = new Transacao(trasacao.Tipo, trasacao.Valor, trasacao.Descricao, trasacao.CarteiraId);
             }
            
              carteira = await _carteiraRepository.BuscarCarteiraporID(trasacao.CarteiraId);
@@ -73,6 +73,7 @@ namespace Mbank.Application.Applications.TransacoesAP
                         return null;
                     }
                     carteira.Saldo -= t.Valor;
+                    cofre.Saldo += t.Valor;
                     t.SaldoResultante = carteira.Saldo;
                     await _cofrinhoRepository.AtualizarCofre(cofre);
                     break;
@@ -96,7 +97,7 @@ namespace Mbank.Application.Applications.TransacoesAP
 
         public async Task<Guid?> RealizarTransferencia(TransacaoTransferenciaDTO transacao)
         {
-            var t = new Transacao(transacao.Tipo, transacao.Valor, transacao.Descricao, transacao.CarteiraId,Guid.Empty);
+            var t = new Transacao(Core.Enums.EtipoTransacao.Transferencia, transacao.Valor, transacao.Descricao, transacao.CarteiraId);
             var carteiraRemetente = await _carteiraRepository.BuscarCarteiraporID(transacao.CarteiraId);
             var carteiraDestinatario = await _carteiraRepository.BuscarCarteiraporID(transacao.CarteiraRecepitorId);
 

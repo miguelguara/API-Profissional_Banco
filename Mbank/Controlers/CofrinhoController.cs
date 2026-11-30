@@ -48,14 +48,6 @@ namespace Mbank.Controlers
             return Ok(cofre);
         }
 
-        [HttpDelete("Excluircofrinho{id}")]
-        public async Task<IActionResult>ExcluirCofre(Guid id) 
-        {
-            var resultado = await _cofrinhoRepository.ExcluirCofre(id);
-            if (resultado == false) return BadRequest("Este cofre não existe");
-            return Ok("Exclusão do cofre realizada com sucesso!");
-        }
-
 
     }
 }
