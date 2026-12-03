@@ -1,6 +1,5 @@
 ﻿using Mbank.Core.Interfaces.Repositories;
 using Mbank.Core.Models.Enderecos;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Mbank.Controlers
